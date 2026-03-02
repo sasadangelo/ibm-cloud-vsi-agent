@@ -1,0 +1,25 @@
+####################################################################################################
+# IBM VSI Agent Logs
+####################################################################################################
+log:
+  level: "INFO"
+  console: false
+  file: "logs/vsi.log"
+  rotation: "10 MB"
+  retention: "7 days"
+  compression: "zip"
+
+####################################################################################################
+# MCP Server Configuration
+####################################################################################################
+mcp_server:
+  url: "http://localhost:8000"
+  timeout: 10
+
+####################################################################################################
+# IBM Cloud VSI
+####################################################################################################
+ibm_cloud_config:
+  region: "us-south" # default region when one is not specified
+  zone: "us-south-1" # default zone when one is not specified
+  profile: "bxf-2x8" # default profile when one is not specified

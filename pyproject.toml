@@ -1,0 +1,51 @@
+[project]
+authors = [{name = "D'Angelo Salvatore", email = "sasadangelo@gmail.com"}]
+dependencies = [
+  "loguru>=0.7.3",
+  "mcp[cli]>=1.10.1",
+  "pydantic>=2.11.7",
+  "pydantic-settings>=2.9.1",
+  "python-dotenv==1.1.1",
+]
+description = "MCP Client agent to control IBM Cloud Virtual Servers (VSI)"
+license = {text = "MIT"}
+name = "ibm-cloud-vsi-agent"
+readme = "README.md"
+requires-python = ">=3.13"
+version = "0.1.0"
+
+[project.scripts]
+vsi-agent = "src.main:main"
+
+[dependency-groups]
+dev = [
+  "detect-secrets==1.5.0",
+  "mypy>=1.16.1",
+  "pre-commit==4.2.0",
+  "pytest>=8.4.1",
+  "pytest-asyncio>=0.24.0",
+  "flake8>=7.0.0",
+  "black>=25.0.0",
+  "isort>=5.13.0",
+]
+
+[tool.uv]
+package = true
+
+[tool.black]
+line-length = 120
+
+[tool.isort]
+known_first_party = ["core", "dtos", "services"]
+line_length = 120
+lines_between_sections = 0
+profile = "black"
+
+[tool.mypy]
+explicit_package_bases = true
+ignore_missing_imports = true
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
